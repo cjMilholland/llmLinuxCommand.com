@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Linux Command - Natural Language to Linux Commands</title>
+    <link rel="stylesheet" href="{% static 'commandgen/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐧 LLM Linux Command</h1>
+            <p class="tagline">Ask in plain English, get the exact Linux command</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <form id="commandForm">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="queryInput" 
+                            placeholder="e.g., 'list all files larger than 100MB'" 
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="submitBtn">
+                            <span class="btn-text">Generate</span>
+                            <span class="loader" style="display: none;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-header">
+                    <h3>Your Command:</h3>
+                    <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                        📋 Copy
+                    </button>
+                </div>
+                <div class="command-output">
+                    <pre id="commandOutput"></pre>
+                </div>
+                <div id="notification" class="notification">Copied to clipboard!</div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <p id="errorMessage"></p>
+            </div>
+
+            <div class="examples">
+                <h4>Try these examples:</h4>
+                <div class="example-buttons">
+                    <button class="example-btn" data-query="find all pdf files in current directory">Find PDF files</button>
+                    <button class="example-btn" data-query="show disk usage sorted by size">Disk usage by size</button>
+                    <button class="example-btn" data-query="list running processes using most CPU">Top CPU processes</button>
+                    <button class="example-btn" data-query="search for text in all files">Search text in files</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Anthropic Claude API</p>
+        </footer>
+    </div>
+
+    <script src="{% static 'commandgen/js/main.js' %}"></script>
+</body>
+</html>
